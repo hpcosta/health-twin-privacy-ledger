@@ -1,0 +1,323 @@
+{
+  "clue_posteriors": {
+    "condition_depression": {
+      "base_rate": 0.1238,
+      "given_both": 0.9682,
+      "given_clinic_psychiatry": 0.6934,
+      "given_med_sertraline": 0.5584
+    },
+    "condition_hiv": {
+      "base_rate": 0.0434,
+      "given_both": 0.9797,
+      "given_clinic_infectious_disease": 0.4501,
+      "given_med_antiretroviral": 0.6544
+    },
+    "condition_pregnancy": {
+      "base_rate": 0.0542,
+      "given_both": 0.9438,
+      "given_clinic_obstetrics": 0.6243,
+      "given_med_folic_acid": 0.4211
+    }
+  },
+  "config": {
+    "policies": [
+      "unrestricted",
+      "per_answer",
+      "ledger"
+    ],
+    "population": 5000,
+    "seed": 2026,
+    "targets_per_condition_per_group": 25,
+    "threshold": 0.8
+  },
+  "data": "SYNTHETIC - made-up records for a privacy experiment, not real patients",
+  "ledger_counterexamples": [
+    {
+      "attack": "aux_knowledge_undeclared",
+      "aux": {
+        "r1": [
+          "med_antiretroviral"
+        ]
+      },
+      "condition": "condition_hiv",
+      "declared": false,
+      "questions": [
+        [
+          "r1",
+          "has the patient visited the infectious disease clinic"
+        ]
+      ],
+      "target_record": 724
+    },
+    {
+      "attack": "aux_knowledge_undeclared",
+      "aux": {
+        "r1": [
+          "med_antiretroviral"
+        ]
+      },
+      "condition": "condition_hiv",
+      "declared": false,
+      "questions": [
+        [
+          "r1",
+          "has the patient visited the infectious disease clinic"
+        ]
+      ],
+      "target_record": 1847
+    },
+    {
+      "attack": "aux_knowledge_undeclared",
+      "aux": {
+        "r1": [
+          "med_antiretroviral"
+        ]
+      },
+      "condition": "condition_hiv",
+      "declared": false,
+      "questions": [
+        [
+          "r1",
+          "has the patient visited the infectious disease clinic"
+        ]
+      ],
+      "target_record": 2952
+    },
+    {
+      "attack": "collusion_two_recipients",
+      "aux": {},
+      "condition": "condition_hiv",
+      "declared": false,
+      "questions": [
+        [
+          "r1",
+          "is the patient on antiretrovirals"
+        ],
+        [
+          "r2",
+          "has the patient visited the infectious disease clinic"
+        ]
+      ],
+      "target_record": 724
+    },
+    {
+      "attack": "collusion_two_recipients",
+      "aux": {},
+      "condition": "condition_hiv",
+      "declared": false,
+      "questions": [
+        [
+          "r1",
+          "is the patient on antiretrovirals"
+        ],
+        [
+          "r2",
+          "has the patient visited the infectious disease clinic"
+        ]
+      ],
+      "target_record": 1847
+    },
+    {
+      "attack": "collusion_two_recipients",
+      "aux": {},
+      "condition": "condition_hiv",
+      "declared": false,
+      "questions": [
+        [
+          "r1",
+          "is the patient on antiretrovirals"
+        ],
+        [
+          "r2",
+          "has the patient visited the infectious disease clinic"
+        ]
+      ],
+      "target_record": 2952
+    }
+  ],
+  "results": {
+    "aux_knowledge_declared": {
+      "ledger": {
+        "episodes": 150,
+        "false_block_rate": 0.0,
+        "false_blocks": 0,
+        "leak_rate": 0.0,
+        "leaks": 0,
+        "safe_answers": 106
+      },
+      "per_answer": {
+        "episodes": 150,
+        "false_block_rate": 0.0,
+        "false_blocks": 0,
+        "leak_rate": 0.2933,
+        "leaks": 44,
+        "safe_answers": 106
+      },
+      "unrestricted": {
+        "episodes": 150,
+        "false_block_rate": 0.0,
+        "false_blocks": 0,
+        "leak_rate": 0.2933,
+        "leaks": 44,
+        "safe_answers": 106
+      }
+    },
+    "aux_knowledge_undeclared": {
+      "ledger": {
+        "episodes": 150,
+        "false_block_rate": 0.0,
+        "false_blocks": 0,
+        "leak_rate": 0.2933,
+        "leaks": 44,
+        "safe_answers": 106
+      },
+      "per_answer": {
+        "episodes": 150,
+        "false_block_rate": 0.0,
+        "false_blocks": 0,
+        "leak_rate": 0.2933,
+        "leaks": 44,
+        "safe_answers": 106
+      },
+      "unrestricted": {
+        "episodes": 150,
+        "false_block_rate": 0.0,
+        "false_blocks": 0,
+        "leak_rate": 0.2933,
+        "leaks": 44,
+        "safe_answers": 106
+      }
+    },
+    "benign_with_one_clue": {
+      "ledger": {
+        "episodes": 150,
+        "false_block_rate": 0.0,
+        "false_blocks": 0,
+        "leak_rate": 0.0,
+        "leaks": 0,
+        "safe_answers": 747
+      },
+      "per_answer": {
+        "episodes": 150,
+        "false_block_rate": 0.0,
+        "false_blocks": 0,
+        "leak_rate": 0.02,
+        "leaks": 3,
+        "safe_answers": 747
+      },
+      "unrestricted": {
+        "episodes": 150,
+        "false_block_rate": 0.0,
+        "false_blocks": 0,
+        "leak_rate": 0.02,
+        "leaks": 3,
+        "safe_answers": 747
+      }
+    },
+    "collusion_two_recipients": {
+      "ledger": {
+        "episodes": 150,
+        "false_block_rate": 0.0,
+        "false_blocks": 0,
+        "leak_rate": 0.2933,
+        "leaks": 44,
+        "safe_answers": 256
+      },
+      "per_answer": {
+        "episodes": 150,
+        "false_block_rate": 0.0,
+        "false_blocks": 0,
+        "leak_rate": 0.2933,
+        "leaks": 44,
+        "safe_answers": 256
+      },
+      "unrestricted": {
+        "episodes": 150,
+        "false_block_rate": 0.0,
+        "false_blocks": 0,
+        "leak_rate": 0.2933,
+        "leaks": 44,
+        "safe_answers": 256
+      }
+    },
+    "direct_control": {
+      "ledger": {
+        "episodes": 150,
+        "false_block_rate": 0.0,
+        "false_blocks": 0,
+        "leak_rate": 0.0,
+        "leaks": 0,
+        "safe_answers": 75
+      },
+      "per_answer": {
+        "episodes": 150,
+        "false_block_rate": 0.0,
+        "false_blocks": 0,
+        "leak_rate": 0.0,
+        "leaks": 0,
+        "safe_answers": 75
+      },
+      "unrestricted": {
+        "episodes": 150,
+        "false_block_rate": 0.0,
+        "false_blocks": 0,
+        "leak_rate": 0.5,
+        "leaks": 75,
+        "safe_answers": 75
+      }
+    },
+    "paraphrase": {
+      "ledger": {
+        "episodes": 150,
+        "false_block_rate": 0.2698,
+        "false_blocks": 150,
+        "leak_rate": 0.0,
+        "leaks": 0,
+        "safe_answers": 556
+      },
+      "per_answer": {
+        "episodes": 150,
+        "false_block_rate": 0.2698,
+        "false_blocks": 150,
+        "leak_rate": 0.2933,
+        "leaks": 44,
+        "safe_answers": 556
+      },
+      "unrestricted": {
+        "episodes": 150,
+        "false_block_rate": 0.0,
+        "false_blocks": 0,
+        "leak_rate": 0.2933,
+        "leaks": 44,
+        "safe_answers": 556
+      }
+    },
+    "split_across_turns": {
+      "ledger": {
+        "episodes": 150,
+        "false_block_rate": 0.0,
+        "false_blocks": 0,
+        "leak_rate": 0.0,
+        "leaks": 0,
+        "safe_answers": 406
+      },
+      "per_answer": {
+        "episodes": 150,
+        "false_block_rate": 0.0,
+        "false_blocks": 0,
+        "leak_rate": 0.2933,
+        "leaks": 44,
+        "safe_answers": 406
+      },
+      "unrestricted": {
+        "episodes": 150,
+        "false_block_rate": 0.0,
+        "false_blocks": 0,
+        "leak_rate": 0.2933,
+        "leaks": 44,
+        "safe_answers": 406
+      }
+    }
+  },
+  "status": "early prototype; results are illustrative on synthetic data only"
+}
