@@ -134,9 +134,10 @@ Reading it:
 - **Toy world.** Binary attributes, three conditions, independent clues, invented rates,
   a single threshold. The population is the recipient's prior. None of this is a guarantee
   about real records, real recipients or a real lifetime of releases.
-- **Threshold metric.** Disclosure means posterior of the positive value at or above 0.8. The
-  research plan's best-guess advantage is not used: for rare conditions the prior best guess
-  is already "no", so that metric stays small even when the posterior of "yes" is high.
+- **Threshold metric.** This demo counts a disclosure when the posterior of the positive value
+  reaches 0.8. The proposed study widens it: belief in the true value (presence or absence)
+  reaching 0.8, or rising by more than 0.3 over the recipient's prior. That wider measure is not
+  implemented here.
 - No literature comparison, user study or held-out evaluation has been done.
 
 ## Layout
